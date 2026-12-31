@@ -1,0 +1,52 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Display</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain; /* Keeps the whole image visible without stretching */
+    }
+  </style>
+</head>
+<body>
+
+  <img id="display" src="pic1.jpg" alt="Display Image">
+
+  <script>
+    const screen = document.getElementById("display");
+
+    // 1. Change it directly in code:
+    // screen.src = "pic2.jpg";
+
+    // 2. Or choose via URL parameter (e.g., yoursite.github.io/repo/?img=pic2.jpg):
+    const params = new URLSearchParams(window.location.search);
+    const chosenImage = params.get("img");
+    if (chosenImage) {
+      screen.src = chosenImage;
+    }
+
+    // 3. Or cycle through a list on tap:
+    const images = ["pic1.jpg", "pic2.jpg", "pic3.jpg"];
+    let index = 0;
+
+    screen.addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      screen.src = images[index];
+    });
+  </script>
+
+</body>
+</html>
