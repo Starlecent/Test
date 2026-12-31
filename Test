@@ -23,7 +23,7 @@
 </head>
 <body>
 
-  <img id="display" src="pic1.jpg" alt="Display Image">
+  <img id="display" src="UziDoormanEyesTest1.png" alt="Display Image">
 
   <script>
     const screen = document.getElementById("display");
